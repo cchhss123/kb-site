@@ -1,5 +1,5 @@
 {
-  "$comment": "私密全集站 (me.etet.uk，須搭配 Cloudflare Access 整站上鎖) 白名單：收錄全部精選主題（仍排除 土地-斗南新安段、工作104、_raw、local_only）。",
+  "$comment": "私密全集站 (me.etet.uk，須搭配 Cloudflare Access 整站上鎖) 白名單：收錄全部 obs-chat 11 大主題 ＋ obs-and ＋ obs-product-lab（仍嚴格排除 raw/_raw/local_only 原件掃描檔）。",
   "siteTitle": "Andrew 個人全集知識庫",
   "siteSubtitle": "私密全集版（me.etet.uk · Cloudflare Access 保護）",
   "vaultRoots": {
@@ -44,11 +44,25 @@
       "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
     },
     {
+      "group": "事務微專案",
+      "label": "土地-斗南新安段",
+      "src": "D:/_obs/obs-chat/topics/土地-斗南新安段",
+      "dest": "事務微專案/土地-斗南新安段",
+      "exclude": [".gitkeep", "_raw", "raw", "local_only", "README.md"]
+    },
+    {
+      "group": "事務微專案",
+      "label": "工作104",
+      "src": "D:/_obs/obs-chat/topics/工作104",
+      "dest": "事務微專案/工作104",
+      "exclude": [".gitkeep", "_raw", "raw", "local_only", "README.md"]
+    },
+    {
       "group": "探索與生活",
       "label": "家人健康",
       "src": "D:/_obs/obs-chat/topics/家人健康",
       "dest": "家人健康",
-      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+      "exclude": [".gitkeep", "_raw", "raw", "local_only", "README.md"]
     },
     {
       "group": "探索與生活",
