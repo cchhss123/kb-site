@@ -2,17 +2,19 @@ import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
 /**
- * Quartz 4 Configuration — Andrew 個人知識電子書 (obs.etet.uk)
+ * Quartz 4 Configuration — 雙站共用（obs.etet.uk 公開站 / me.etet.uk 私密全集站）
  */
+const isPrivate = process.env.KB_SITE_MODE === "private"
+
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Andrew 知識庫",
-    pageTitleSuffix: " | obs.etet.uk",
+    pageTitle: isPrivate ? "Andrew 個人全集知識庫" : "Andrew 知識庫",
+    pageTitleSuffix: isPrivate ? " | me.etet.uk" : " | obs.etet.uk",
     enableSPA: true,
     enablePopovers: true,
     analytics: null,
     locale: "zh-TW",
-    baseUrl: "obs.etet.uk",
+    baseUrl: isPrivate ? "me.etet.uk" : "obs.etet.uk",
     ignorePatterns: ["private", "templates", ".obsidian", "_raw", "local_only"],
     defaultDateType: "modified",
     theme: {

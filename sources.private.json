@@ -1,0 +1,96 @@
+{
+  "$comment": "私密全集站 (me.etet.uk，須搭配 Cloudflare Access 整站上鎖) 白名單：收錄全部精選主題（仍排除 土地-斗南新安段、工作104、_raw、local_only）。",
+  "siteTitle": "Andrew 個人全集知識庫",
+  "siteSubtitle": "私密全集版（me.etet.uk · Cloudflare Access 保護）",
+  "vaultRoots": {
+    "obs-chat": "D:/_obs/obs-chat",
+    "obs-and": "D:/_obs/obs-and",
+    "obs-product-lab": "D:/_obs/obs-product-lab"
+  },
+  "sources": [
+    {
+      "group": "信仰與召會",
+      "label": "召會（晨興聖言與聚會提綱）",
+      "src": "D:/_obs/obs-chat/topics/召會",
+      "dest": "召會",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "信仰與召會",
+      "label": "聖經（研讀總綱與分享）",
+      "src": "D:/_obs/obs-chat/topics/聖經",
+      "dest": "聖經/obs-chat",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "信仰與召會",
+      "label": "soul聖經深入單篇庫（obs-and）",
+      "src": "D:/_obs/obs-and/doc/soul聖經",
+      "dest": "聖經/soul聖經",
+      "exclude": [".gitkeep"]
+    },
+    {
+      "group": "信仰與召會",
+      "label": "見証分享",
+      "src": "D:/_obs/obs-chat/topics/見証分享",
+      "dest": "見証分享",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "信仰與召會",
+      "label": "傳福音",
+      "src": "D:/_obs/obs-chat/topics/傳福音",
+      "dest": "傳福音",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "探索與生活",
+      "label": "家人健康",
+      "src": "D:/_obs/obs-chat/topics/家人健康",
+      "dest": "家人健康",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "探索與生活",
+      "label": "產品策略（obs-chat）",
+      "src": "D:/_obs/obs-chat/topics/產品策略",
+      "dest": "產品策略/obs-chat",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "探索與生活",
+      "label": "產品創新研發實驗室（obs-product-lab）",
+      "src": "D:/_obs/obs-product-lab/_docs/context",
+      "dest": "產品策略/obs-product-lab",
+      "exclude": [".gitkeep", "_raw", "local_only"]
+    },
+    {
+      "group": "探索與生活",
+      "label": "投資探索",
+      "src": "D:/_obs/obs-chat/topics/投資探索",
+      "dest": "投資探索",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "探索與生活",
+      "label": "食品",
+      "src": "D:/_obs/obs-chat/topics/食品",
+      "dest": "食品",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "探索與生活",
+      "label": "youtube影片",
+      "src": "D:/_obs/obs-chat/topics/youtube影片",
+      "dest": "youtube影片",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md", "*.js"]
+    },
+    {
+      "group": "工作流",
+      "label": "AI 協作與知識沉澱工作流（obs-and）",
+      "src": "D:/_obs/obs-and/_docs/工作流",
+      "dest": "工作流方法論",
+      "exclude": [".gitkeep"]
+    }
+  ]
+}

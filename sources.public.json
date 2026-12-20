@@ -1,0 +1,67 @@
+{
+  "$comment": "公開分享站 (obs.etet.uk) 白名單：不含 家人健康、產品策略、obs-product-lab、投資探索、土地、工作104。",
+  "siteTitle": "Andrew 知識電子書",
+  "siteSubtitle": "公開分享版（obs.etet.uk）",
+  "vaultRoots": {
+    "obs-chat": "D:/_obs/obs-chat",
+    "obs-and": "D:/_obs/obs-and"
+  },
+  "sources": [
+    {
+      "group": "信仰與召會",
+      "label": "召會（晨興聖言與聚會提綱）",
+      "src": "D:/_obs/obs-chat/topics/召會",
+      "dest": "召會",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "信仰與召會",
+      "label": "聖經（研讀總綱與分享）",
+      "src": "D:/_obs/obs-chat/topics/聖經",
+      "dest": "聖經/obs-chat",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "信仰與召會",
+      "label": "soul聖經深入單篇庫（obs-and）",
+      "src": "D:/_obs/obs-and/doc/soul聖經",
+      "dest": "聖經/soul聖經",
+      "exclude": [".gitkeep"]
+    },
+    {
+      "group": "信仰與召會",
+      "label": "見証分享",
+      "src": "D:/_obs/obs-chat/topics/見証分享",
+      "dest": "見証分享",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "信仰與召會",
+      "label": "傳福音",
+      "src": "D:/_obs/obs-chat/topics/傳福音",
+      "dest": "傳福音",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "生活與學習",
+      "label": "食品",
+      "src": "D:/_obs/obs-chat/topics/食品",
+      "dest": "食品",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md"]
+    },
+    {
+      "group": "生活與學習",
+      "label": "youtube影片",
+      "src": "D:/_obs/obs-chat/topics/youtube影片",
+      "dest": "youtube影片",
+      "exclude": [".gitkeep", "_raw", "local_only", "README.md", "*.js"]
+    },
+    {
+      "group": "工作流",
+      "label": "AI 協作與知識沉澱工作流（obs-and）",
+      "src": "D:/_obs/obs-and/_docs/工作流",
+      "dest": "工作流方法論",
+      "exclude": [".gitkeep"]
+    }
+  ]
+}

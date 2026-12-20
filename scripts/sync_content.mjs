@@ -17,7 +17,17 @@ import { fileURLToPath } from "node:url"
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, "..")
 const CONTENT_DIR = path.join(ROOT, "content")
-const SOURCES_FILE = path.join(ROOT, "sources.json")
+
+function resolveConfigFile() {
+  const idx = process.argv.indexOf("--config")
+  if (idx !== -1 && process.argv[idx + 1]) {
+    return path.resolve(ROOT, process.argv[idx + 1])
+  }
+  const pub = path.join(ROOT, "sources.public.json")
+  return fs.existsSync(pub) ? pub : path.join(ROOT, "sources.json")
+}
+
+const SOURCES_FILE = resolveConfigFile()
 
 function normalizePosix(p) {
   return path.resolve(p).replace(/\\/g, "/").replace(/\/+$/, "")
@@ -59,6 +69,7 @@ function collectFiles(srcPath, destRel, exclude = []) {
       const rel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name
       if (matchExclude(rel, entry.name, exclude)) continue
       if (entry.isDirectory()) {
+        if (matchExclude(rel, entry.name, exclude)) continue
         walk(full, rel)
       } else if (entry.isFile()) {
         results.push({
@@ -185,16 +196,18 @@ function rewriteMarkdown(md, absSrc, srcToDestMap, vaultRoots) {
   return text
 }
 
-function buildHomepage(groupedStats) {
+function buildHomepage(groupedStats, cfg) {
   const now = new Date().toISOString().slice(0, 10)
+  const siteTitle = cfg.siteTitle || "Andrew 個人知識電子書"
+  const siteSubtitle = cfg.siteSubtitle || "白名單精選區"
   const lines = [
     "---",
-    'title: "Andrew 個人知識電子書"',
+    `title: "${siteTitle}"`,
     `date: ${now}`,
     "---",
     "",
-    "> **唯讀個人知識電子書**｜由本機 Obsidian（`obs-chat` ＋ `obs-and` 白名單精選區）透過 Quartz 4 自動建置。  ",
-    `> **最後同步**：${now} ｜ **SSOT 源頭**：本機 Obsidian（修改一律回電腦編輯後執行 \`npm run publish\`）`,
+    `> **${siteSubtitle}**｜由本機 Obsidian 透過 Quartz 4 自動建置。  `,
+    `> **最後同步**：${now} ｜ **SSOT 源頭**：本機 Obsidian（修改一律回電腦編輯後再單向發佈）`,
     "",
     "---",
     "",
@@ -205,6 +218,10 @@ function buildHomepage(groupedStats) {
   for (const [group, entries] of Object.entries(groupedStats)) {
     lines.push(`### ${group}`)
     for (const item of entries) {
+      if (item.count === 0) {
+        lines.push(`- **${item.label}**（尚無筆記，待累積）`)
+        continue
+      }
       lines.push(`- **${item.label}**（${item.count} 篇）：`)
       for (const f of item.files.slice(0, 8)) {
         const noExt = stripExt(f.targetRel)
@@ -291,10 +308,12 @@ function main() {
   }
 
   // Pass 3: Generate homepage content/index.md
-  const indexMd = buildHomepage(groupedStats)
+  const indexMd = buildHomepage(groupedStats, cfg)
   fs.writeFileSync(path.join(CONTENT_DIR, "index.md"), indexMd, "utf-8")
 
-  console.log(`[sync_content] ✅ 同步完成：${copiedMd} 篇 Markdown、${copiedAssets} 個附件，已產出 content/index.md`)
+  console.log(
+    `[sync_content] ✅ (${path.basename(SOURCES_FILE)}) 同步完成：${copiedMd} 篇 Markdown、${copiedAssets} 個附件，已產出 content/index.md`,
+  )
 }
 
 main()
