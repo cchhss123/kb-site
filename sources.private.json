@@ -94,10 +94,10 @@
     },
     {
       "group": "探索與生活",
-      "label": "youtube影片",
-      "src": "D:/_obs/obs-chat/topics/youtube影片",
-      "dest": "youtube影片",
-      "exclude": [".gitkeep", "_raw", "local_only", "README.md", "*.js"]
+      "label": "影片摘要（obs-and）",
+      "src": "D:/_obs/obs-and/doc/影片摘要",
+      "dest": "影片摘要",
+      "exclude": [".gitkeep", "*.js"]
     },
     {
       "group": "工作流",
